@@ -32,43 +32,69 @@ const { post } = Astro.props;
   </div>
 
   <style>
-    .article-body img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0; }
-    .article-body a { color: #1b6b6c; font-weight: 600; }
-
-    /* WordPressin sarakkeet (Columns) vierekkäin */
-    .article-body .wp-block-columns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      align-items: center;
-      margin: 1.5rem 0;
+    .article-body :global(img) {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 0.5rem 0;
     }
-    .article-body .wp-block-column {
-      flex: 1 1 220px;
-      min-width: 0;
+    .article-body :global(a) {
+      color: #1b6b6c;
+      font-weight: 600;
     }
 
-    /* WordPressin kuvagalleria (Gallery) vierekkäin */
-    .article-body .wp-block-gallery {
+    /* WordPressin sarakkeet (Columns) ja galleria vierekkäin */
+    .article-body :global(.wp-block-columns),
+    .article-body :global(.wp-block-gallery) {
       display: flex;
       flex-wrap: wrap;
       gap: 1.5rem;
       align-items: center;
       margin: 1.5rem 0;
     }
-    .article-body .wp-block-gallery .wp-block-image {
-      flex: 1 1 200px;
-      max-width: 280px;
+
+    .article-body :global(.wp-block-column),
+    .article-body :global(.wp-block-gallery .wp-block-image) {
+      flex: 1 1 180px;
+      max-width: 240px;
       margin: 0;
     }
-    .article-body .wp-block-gallery img {
-      width: 100%;
+
+    /* Maltillinen koko kuville ja logoille (myös mobiilissa) */
+    .article-body :global(.wp-block-column img),
+    .article-body :global(.wp-block-gallery img),
+    .article-body :global(figure.wp-block-image img) {
+      max-width: 220px;
+      max-height: 160px;
+      width: auto;
       height: auto;
       object-fit: contain;
     }
 
-    /* Yksittäiset rinnakkaiset kuvat */
-    .article-body figure { margin: 1rem 0; }
+    /* Jos kuva on tarkoituksella asetettu leveäksi (Wide / Full) */
+    .article-body :global(.alignwide img),
+    .article-body :global(.alignfull img) {
+      max-width: 100%;
+      max-height: none;
+    }
+
+    @media (max-width: 600px) {
+      .article-body :global(.wp-block-columns),
+      .article-body :global(.wp-block-gallery) {
+        gap: 1rem;
+      }
+      .article-body :global(.wp-block-column),
+      .article-body :global(.wp-block-gallery .wp-block-image) {
+        flex: 1 1 130px;
+        max-width: 150px;
+      }
+      .article-body :global(.wp-block-column img),
+      .article-body :global(.wp-block-gallery img),
+      .article-body :global(figure.wp-block-image img) {
+        max-width: 145px;
+        max-height: 110px;
+      }
+    }
   </style>
 
 </Layout>
