@@ -2,33 +2,38 @@
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
-  const res = await fetch('https://wp.helsinginhiihtoseura.fi' + '/wp-json/wp/v2/posts?per_page=30');
+  const res = await fetch('https://wp.' + 'helsinginhiihtoseura.fi/wp-json/wp/v2/posts?_embed&per_page=100');
   const posts = await res.json();
-  
   return posts.map((post) => ({
-    params: { slug: decodeURIComponent(post.slug) },
+    params: { slug: post.slug },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
+const cleanContent = post.content.rendered.replaceAll(
+  'https://' + 'helsinginhiihtoseura.fi/wp-content',
+  'https://wp.' + 'helsinginhiihtoseura.fi/wp-content'
+);
 ---
-<Layout title={post.title.rendered}>
+<Layout title={post.title.rendered.replace(/<[^>]*>?/gm, '')}>
   <div class="page-header">
     <div class="page-header-inner">
-      <p style="font-size: 0.85rem; text-transform: uppercase; font-weight: bold; margin-bottom: 0.5rem;">
+      <time style="font-size: 0.85rem; font-weight: 700; opacity: 0.85; text-transform: uppercase;">
         {new Date(post.date).toLocaleDateString('fi-FI')}
-      </p>
-      <h1 set:html={post.title.rendered} />
+      </time>
+      <h1 set:html={post.title.rendered} style="margin-top: 0.4rem;" />
     </div>
   </div>
-  
+
   <div class="content-box">
-    <div class="article-body" set:html={post.content.rendered.replaceAll('https://' + 'helsinginhiihtoseura.fi/wp-content', 'https://wp.' + 'helsinginhiihtoseura.fi/wp-content')} />
-    <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1.5rem;">
-      <a href="/tiedotteet" style="color: #1b6b6c; font-weight: bold; text-decoration: none;">&larr; Kaikki tiedotteet</a>
-      <a href="/" style="color: #64748b; font-weight: bold; text-decoration: none;">Etusivulle</a>
+    <div style="margin-bottom: 1.5rem;">
+      <a href="/tiedotteet" style="color: #1b6b6c; text-decoration: none; font-weight: 700; font-size: 0.9rem;">
+        &larr; Takaisin tiedotteisiin
+      </a>
     </div>
+
+    <div class="article-body" set:html={cleanContent} />
   </div>
 
   <style>
@@ -96,5 +101,4 @@ const { post } = Astro.props;
       }
     }
   </style>
-
 </Layout>
