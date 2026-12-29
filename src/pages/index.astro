@@ -24,7 +24,7 @@ const posts = await res.json();
         <h2>Viimeisimmät tiedotteet</h2>
         <p>Ajankohtaiset uutiset, kilpailukutsut ja leirit</p>
       </div>
-            <div class="tags">
+      <div class="tags">
         <a href="/tiedotteet?kategoria=Kilpailut" class="tag">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           Kilpailut
@@ -38,7 +38,6 @@ const posts = await res.json();
           Uutiset
         </a>
       </div>
-
     </div>
 
     <div class="news-grid">
@@ -53,6 +52,22 @@ const posts = await res.json();
         </article>
       ))}
     </div>
+
+    <!-- Rauhallinen Instagram-kutsu -->
+    <section class="insta-banner">
+      <div class="insta-content">
+        <div class="insta-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </div>
+        <div>
+          <h2>Seuraa meitä Instagramissa</h2>
+          <p>Tunnelmia harjoituksista, leireiltä ja kisoista tilillä <strong>@helsinginhiihtoseura</strong></p>
+        </div>
+      </div>
+      <a href={'https://instagram.com' + '/helsinginhiihtoseura/'} target="_blank" rel="noopener noreferrer" class="insta-btn" aria-label="Avaa Helsingin Hiihtoseuran Instagram">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      </a>
+    </section>
   </main>
 
   <style>
@@ -70,9 +85,13 @@ const posts = await res.json();
     .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
     .section-header h2 { font-size: 2rem; margin: 0; color: #0f172a; }
     .section-header p { margin: 0.25rem 0 0; color: #64748b; }
-    .tags { display: flex; gap: 0.5rem; }
-    .tag { background: #e0f2fe; color: #0369a1; font-size: 0.8rem; font-weight: 700; padding: 0.45rem 0.95rem; border-radius: 99px; text-decoration: none; transition: background 0.2s, transform 0.2s; }
-    .tag:hover { background: #bae6fd; transform: translateY(-1px); }
+    
+    /* Modernit kategoria-painikkeet */
+    .tags { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .tag { display: inline-flex; align-items: center; gap: 0.45rem; background: #ffffff; color: #0d2b2e; border: 1px solid #cbd5e1; font-size: 0.85rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 99px; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: all 0.2s ease; }
+    .tag svg { color: #1b6b6c; transition: color 0.2s ease; }
+    .tag:hover { background: #1b6b6c; color: #ffffff; border-color: #1b6b6c; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(27,107,108,0.2); }
+    .tag:hover svg { color: #ffffff; }
     
     .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
     article { background: white; border-radius: 16px; padding: 1.75rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
@@ -82,9 +101,20 @@ const posts = await res.json();
     .excerpt { font-size: 0.95rem; color: #475569; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .read-more { color: #1b6b6c; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
 
+    /* Rauhallinen Instagram-kutsu */
+    .insta-banner { margin-top: 4rem; padding: 2rem 2.25rem; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .insta-content { display: flex; align-items: center; gap: 1.25rem; }
+    .insta-icon { width: 52px; height: 52px; border-radius: 14px; background: #f0fdfa; color: #1b6b6c; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid #ccfbf1; }
+    .insta-banner h2 { font-size: 1.35rem; margin: 0 0 0.25rem; color: #0d2b2e; }
+    .insta-banner p { margin: 0; color: #64748b; font-size: 0.95rem; }
+    .insta-btn { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #ffffff; text-decoration: none; box-shadow: 0 4px 12px rgba(220, 39, 67, 0.25); transition: transform 0.2s, box-shadow 0.2s; }
+    .insta-btn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 6px 16px rgba(220, 39, 67, 0.35); }
+
     @media (max-width: 768px) {
       .hero-container { grid-template-columns: 1fr; text-align: center; }
       .hero-btns { justify-content: center; }
+      .insta-banner { flex-direction: column; text-align: center; }
+      .insta-content { flex-direction: column; }
     }
   </style>
 </Layout>

@@ -21,14 +21,21 @@ import Layout from '../layouts/Layout.astro';
     <hr class="divider" />
 
     <h2>Kilpatoiminta ja tuki kisoissa</h2>
-    <p>
-      Kannustamme hiihtäjiämme eri tasoisiin hiihtokilpailuihin, ja jokaista tuetaan kilpailutoiminnassa heti, kun lapsi tai nuori on siihen halukas ja valmis.
-    </p>
-    <ul class="info-list">
-      <li><strong>Valmentajien tuki:</strong> Valmentajamme ovat sovituissa yhteisissä kilpailuissa paikalla ryhmän apuna, antavat teknisiä ja taktisia vinkkejä sekä vastaavat alkuverryttelyistä ikäkauteen sopivalla tavalla.</li>
-      <li><strong>Seuravoidepakki:</strong> Kilpailujen suksihuollossa seuravoidepakki on seuran jäsenten käytettävissä tärkeimmissä lasten ja nuorten kilpailuissa.</li>
-      <li><strong>Yhdessä tekeminen:</strong> Kilpaileminen on ennen kaikkea osa harjoittelua, paikka oppia uutta ja pitää hauskaa hiihtokavereiden kesken.</li>
-    </ul>
+    <div class="split-section">
+      <div>
+        <p>
+          Kannustamme hiihtäjiämme eri tasoisiin hiihtokilpailuihin, ja jokaista tuetaan kilpailutoiminnassa heti, kun lapsi tai nuori on siihen halukas ja valmis.
+        </p>
+        <ul class="info-list">
+          <li><strong>Valmentajien tuki:</strong> Valmentajamme ovat sovituissa yhteisissä kilpailuissa paikalla ryhmän apuna, antavat teknisiä ja taktisia vinkkejä sekä vastaavat alkuverryttelyistä ikäkauteen sopivalla tavalla.</li>
+          <li><strong>Seuravoidepakki:</strong> Kilpailujen suksihuollossa seuravoidepakki on seuran jäsenten käytettävissä tärkeimmissä lasten ja nuorten kilpailuissa.</li>
+          <li><strong>Yhdessä tekeminen:</strong> Kilpaileminen on ennen kaikkea osa harjoittelua, paikka oppia uutta ja pitää hauskaa hiihtokavereiden kesken.</li>
+        </ul>
+      </div>
+      <div class="photo-card">
+        <img src="/images/palkintopallikuva.png" alt="Helsingin Hiihtoseuran nuoria hiihtäjiä ja valmentaja palkintokorokkeella" />
+      </div>
+    </div>
 
     <hr class="divider" />
 
@@ -59,11 +66,19 @@ import Layout from '../layouts/Layout.astro';
     .info-list { padding-left: 1.25rem; color: #334155; }
     .info-list li { margin-bottom: 0.75rem; }
     .divider { border: 0; border-top: 1px solid #e2e8f0; margin: 2.5rem 0; }
+    
+    .split-section { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2rem; align-items: center; }
+    .photo-card img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; display: block; }
+    
     .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
     .contact-card { background: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0; }
     .contact-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; color: #1b6b6c; }
     .contact-card p { margin: 0 0 1rem; font-size: 0.95rem; color: #475569; }
     .contact-link { color: #1b6b6c; font-weight: 700; text-decoration: none; }
     .contact-link:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .split-section { grid-template-columns: 1fr; }
+    }
   </style>
 </Layout>
