@@ -24,7 +24,7 @@ const { post } = Astro.props;
   </div>
   
   <div class="content-box">
-    <div class="article-body" set:html={post.content.rendered.replaceAll('helsinginhiihtoseura.fi/wp-content', 'wp.helsinginhiihtoseura.fi/wp-content')} />
+    <div class="article-body" set:html={post.content.rendered.replaceAll('https://' + 'helsinginhiihtoseura.fi/wp-content', 'https://wp.' + 'helsinginhiihtoseura.fi/wp-content')} />
     <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1.5rem;">
       <a href="/tiedotteet" style="color: #1b6b6c; font-weight: bold; text-decoration: none;">&larr; Kaikki tiedotteet</a>
       <a href="/" style="color: #64748b; font-weight: bold; text-decoration: none;">Etusivulle</a>
