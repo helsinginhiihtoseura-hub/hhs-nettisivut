@@ -32,7 +32,43 @@ const { post } = Astro.props;
   </div>
 
   <style>
-    .article-body img { max-width: 100%; height: auto; border-radius: 8px; margin: 1rem 0; }
+    .article-body img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0; }
     .article-body a { color: #1b6b6c; font-weight: 600; }
+
+    /* WordPressin sarakkeet (Columns) vierekkäin */
+    .article-body .wp-block-columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      margin: 1.5rem 0;
+    }
+    .article-body .wp-block-column {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    /* WordPressin kuvagalleria (Gallery) vierekkäin */
+    .article-body .wp-block-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      margin: 1.5rem 0;
+    }
+    .article-body .wp-block-gallery .wp-block-image {
+      flex: 1 1 200px;
+      max-width: 280px;
+      margin: 0;
+    }
+    .article-body .wp-block-gallery img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Yksittäiset rinnakkaiset kuvat */
+    .article-body figure { margin: 1rem 0; }
   </style>
+
 </Layout>
