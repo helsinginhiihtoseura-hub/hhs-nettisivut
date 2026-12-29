@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
-  const res = await fetch('https://helsinginhiihtoseura.fi' + '/wp-json/wp/v2/posts?per_page=30');
+  const res = await fetch('https://wp.helsinginhiihtoseura.fi' + '/wp-json/wp/v2/posts?per_page=30');
   const posts = await res.json();
   
   return posts.map((post) => ({
