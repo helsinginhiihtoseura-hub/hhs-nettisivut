@@ -42,9 +42,12 @@ const posts = await res.json();
 
     <div class="news-grid">
       {posts.map((post) => (
-        <article>
+        <article class={post.sticky ? 'sticky-card' : ''}>
           <div>
-            <time>{new Date(post.date).toLocaleDateString('fi-FI')}</time>
+            <div class="card-top">
+              <time>{new Date(post.date).toLocaleDateString('fi-FI')}</time>
+              {post.sticky && <span class="sticky-badge">📌 Nosto</span>}
+            </div>
             <h3 set:html={post.title.rendered} />
             <div class="excerpt" set:html={post.excerpt.rendered} />
           </div>
