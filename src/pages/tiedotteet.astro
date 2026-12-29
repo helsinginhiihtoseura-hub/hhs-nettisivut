@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const res = await fetch('https://helsinginhiihtoseura.fi' + '/wp-json/wp/v2/posts?_embed&per_page=30');
+const res = await fetch('https://wp.helsinginhiihtoseura.fi' + '/wp-json/wp/v2/posts?_embed&per_page=30');
 const posts = await res.json();
 ---
 <Layout title="Tiedotteet">
