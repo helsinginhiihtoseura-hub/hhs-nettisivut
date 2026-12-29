@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const res = await fetch('https://helsinginhiihtoseura.fi' + '/wp-json/wp/v2/posts?_embed&per_page=3');
+const posts = await res.json();
+---
+<Layout title="Etusivu">
+  <section class="hero">
+    <div class="hero-container">
+      <div>
+        <span class="badge">Helsinki & Pääkaupunkiseutu</span>
+        <h1>Kilpahiihtoa lapsille ja nuorille Helsingissä</h1>
+        <p>Valmennamme lapsia ja nuoria turvallisissa ja kannustavissa pienryhmissä. Toimimme joukkueurheilun tapaan yksilölajissa – nauttien hyvästä yhteishengestä perheiden kesken.</p>
+        <div class="hero-btns">
+          <a href="/valmennus" class="btn-white">Tutustu ryhmiin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="tapahtumat">
+    <div class="section-header">
+      <div>
+        <h2>Viimeisimmät tiedotteet</h2>
+        <p>Ajankohtaiset uutiset, kilpailukutsut ja leirit</p>
+      </div>
+            <div class="tags">
+        <a href="/tiedotteet?kategoria=Kilpailut" class="tag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          Kilpailut
+        </a>
+        <a href="/tiedotteet?kategoria=Leirit" class="tag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          Leirit
+        </a>
+        <a href="/tiedotteet?kategoria=Uutiset" class="tag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          Uutiset
+        </a>
+      </div>
+
+    </div>
+
+    <div class="news-grid">
+      {posts.map((post) => (
+        <article>
+          <div>
+            <time>{new Date(post.date).toLocaleDateString('fi-FI')}</time>
+            <h3 set:html={post.title.rendered} />
+            <div class="excerpt" set:html={post.excerpt.rendered} />
+          </div>
+          <a href={`/uutiset/${post.slug}`} class="read-more">Lue koko tiedote &rarr;</a>
+        </article>
+      ))}
+    </div>
+  </main>
+
+  <style>
+    /* Hero-osio */
+    .hero { background: linear-gradient(135deg, #0d2b2e 0%, #1b6b6c 100%); color: white; padding: 5rem 1.5rem; }
+    .hero-container { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1fr; align-items: center; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); padding: 0.3rem 0.9rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1rem; }
+    .hero h1 { font-size: 2.8rem; line-height: 1.15; margin: 0 0 1.25rem; font-weight: 800; max-width: 750px; }
+    .hero p { font-size: 1.15rem; color: #e2e8f0; margin: 0 0 2rem; max-width: 680px; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-white { background: white; color: #0d2b2e; padding: 0.85rem 1.75rem; border-radius: 99px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+    /* Uutisosio */
+    main { max-width: 1150px; margin: 4.5rem auto; padding: 0 1.5rem; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+    .section-header h2 { font-size: 2rem; margin: 0; color: #0f172a; }
+    .section-header p { margin: 0.25rem 0 0; color: #64748b; }
+    .tags { display: flex; gap: 0.5rem; }
+    .tag { background: #e0f2fe; color: #0369a1; font-size: 0.8rem; font-weight: 700; padding: 0.45rem 0.95rem; border-radius: 99px; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .tag:hover { background: #bae6fd; transform: translateY(-1px); }
+    
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
+    article { background: white; border-radius: 16px; padding: 1.75rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
+    article:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -5px rgba(0,0,0,0.1); }
+    article time { font-size: 0.8rem; font-weight: 700; color: #1b6b6c; text-transform: uppercase; }
+    article h3 { font-size: 1.25rem; margin: 0.5rem 0 0.75rem; color: #0f172a; line-height: 1.35; }
+    .excerpt { font-size: 0.95rem; color: #475569; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .read-more { color: #1b6b6c; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+
+    @media (max-width: 768px) {
+      .hero-container { grid-template-columns: 1fr; text-align: center; }
+      .hero-btns { justify-content: center; }
+    }
+  </style>
+</Layout>

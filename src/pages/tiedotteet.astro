@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const res = await fetch('https://helsinginhiihtoseura.fi' + '/wp-json/wp/v2/posts?_embed&per_page=30');
+const posts = await res.json();
+---
+<Layout title="Tiedotteet">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Tiedotteet ja ajankohtaiset</h1>
+      <p>Seuran uutiset, kilpailukutsut, lähtölistat ja leiritiedotteet</p>
+    </div>
+  </div>
+
+  <main class="archive-container">
+    <!-- Suodatuspainikkeet -->
+        <!-- Suodatuspainikkeet -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Kaikki tiedotteet</button>
+      <button class="filter-btn" data-filter="Kilpailut">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        Kilpailut
+      </button>
+      <button class="filter-btn" data-filter="Leirit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+        Leirit
+      </button>
+      <button class="filter-btn" data-filter="Uutiset">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        Uutiset
+      </button>
+    </div>
+
+    <!-- Uutislista -->
+    <div class="news-grid" id="postsGrid">
+      {posts.map((post) => {
+        const categories = post._embedded?.['wp:term']?.[0]?.map((c) => c.name) || [];
+        return (
+          <article class="post-card" data-categories={categories.join(',')}>
+            <div>
+              <div class="card-meta">
+                <time>{new Date(post.date).toLocaleDateString('fi-FI')}</time>
+                {categories.length > 0 && (
+                  <span class="cat-badge">{categories.join(', ')}</span>
+                )}
+              </div>
+              <h2 set:html={post.title.rendered} />
+              <div class="excerpt" set:html={post.excerpt.rendered} />
+            </div>
+            <a href={`/uutiset/${post.slug}`} class="read-more">Lue koko tiedote &rarr;</a>
+          </article>
+        );
+      })}
+    </div>
+  </main>
+
+  <style>
+    .archive-container { max-width: 1150px; margin: 3.5rem auto; padding: 0 1.5rem; }
+    .filter-bar { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .filter-btn { display: inline-flex; align-items: center; gap: 0.45rem; background: #ffffff; border: 1px solid #cbd5e1; color: #0d2b2e; padding: 0.55rem 1.15rem; border-radius: 99px; font-weight: 600; font-size: 0.9rem; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: all 0.2s ease; }
+    .filter-btn svg { color: #1b6b6c; transition: color 0.2s ease; }
+    .filter-btn:hover { border-color: #1b6b6c; color: #1b6b6c; transform: translateY(-1px); }
+    .filter-btn.active { background: #1b6b6c; border-color: #1b6b6c; color: #ffffff; box-shadow: 0 4px 10px rgba(27,107,108,0.2); }
+    .filter-btn.active svg { color: #ffffff; }
+
+
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.75rem; }
+    .post-card { background: white; border-radius: 16px; padding: 1.75rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
+    .post-card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -5px rgba(0,0,0,0.1); }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .card-meta time { font-size: 0.8rem; font-weight: 700; color: #1b6b6c; }
+    .cat-badge { background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 99px; }
+    .post-card h2 { font-size: 1.25rem; margin: 0.4rem 0 0.75rem; color: #0f172a; line-height: 1.35; }
+    .excerpt { font-size: 0.95rem; color: #475569; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .read-more { color: #1b6b6c; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+  </style>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.post-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        cards.forEach((card) => {
+          const cats = card.getAttribute('data-categories') || '';
+          if (filter === 'all' || cats.includes(filter || '')) {
+            (card as HTMLElement).style.display = 'flex';
+          } else {
+            (card as HTMLElement).style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</Layout>

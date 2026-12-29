@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Liity jäseneksi">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>Liity jäseneksi</h1>
+      <p>Tervetuloa mukaan iloiseen ja kannustavaan hiihtoperheeseen!</p>
+    </div>
+  </div>
+
+  <div class="content-box">
+    <h2>Näin pääset mukaan toimintaan</h2>
+    <p>
+      Toivotamme uudet hiihtäjät ja perheet lämpimästi tervetulleiksi Helsingin Hiihtoseuraan. Voit tulla tutustumaan harjoituksiin maksutta 1–2 kertaa ennen lopullista päätöstä jäsenyydestä.
+    </p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3>Ota yhteyttä</h3>
+        <p>Lähetä meille viesti ja kerro hiihtäjän syntymävuosi sekä aiempi liikuntatausta, niin sovitaan sopiva tutustumiskerta.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3>Kokeile treenejä</h3>
+        <p>Tule mukaan ryhmän harjoituksiin tutustumaan valmentajiin, muihin hiihtäjiin ja seuran hyvään yhteishenkeen.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3>Liity jäseneksi</h3>
+        <p>Kun päätät jatkaa mukana, jäseneksi liittyminen ja maksujen hoitaminen tapahtuvat helposti Suomisport-palvelussa.</p>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <h2>Jäsenmaksut (Kausi 2026–2027)</h2>
+    <p>Seuran jäsenmaksuilla tuetaan lasten ja nuorten valmennustoimintaa, yhteisiä tapahtumia sekä seuravoidepakin ylläpitoa.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Perusjäsen</h3>
+        <div class="price">40 € <span>/ kausi</span></div>
+        <p>Henkilökohtainen jäsenyys yksittäiselle urheilijalle tai kannatusjäsenelle.</p>
+      </div>
+      <div class="price-card featured">
+        <span class="popular-tag">Suosituin perheille</span>
+        <h3>Perhejäsenyys</h3>
+        <div class="price">100 € <span>/ kausi</span></div>
+        <p>Kattaa kaikki samassa taloudessa asuvat perheenjäsenet (urheilijat ja vanhemmat).</p>
+      </div>
+    </div>
+    <p class="note">
+      <em>Huom: Valmennusryhmien erilliset kausimaksut määräytyvät ryhmän harjoitusmäärän mukaan. Kysy tarkemmat tiedot sähköpostitse.</em>
+    </p>
+
+    <div class="cta-box">
+      <h3>Haluatko kysyä lisää tai ilmoittautua?</h3>
+      <p>Ota rohkeasti yhteyttä – autamme mielellämme oikean ryhmän ja varusteiden valinnassa.</p>
+      <a href="mailto:info@helsinginhiihtoseura.fi?subject=J%C3%A4senyys%20ja%20tutustuminen" class="btn-join" style="display: inline-block; margin-top: 0.5rem;">
+        Lähetä viesti: info@helsinginhiihtoseura.fi &rarr;
+      </a>
+    </div>
+  </div>
+
+  <style>
+    h2 { color: #0d2b2e; margin-top: 0; font-size: 1.5rem; }
+    p { color: #334155; }
+    .divider { border: 0; border-top: 1px solid #e2e8f0; margin: 2.5rem 0; }
+    
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .step-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #1b6b6c; color: white; font-weight: 800; border-radius: 99px; margin-bottom: 0.75rem; }
+    .step-card h3 { margin: 0 0 0.5rem; font-size: 1.15rem; color: #0d2b2e; }
+    .step-card p { margin: 0; font-size: 0.92rem; color: #475569; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 1.5rem 0 1rem; }
+    .price-card { background: white; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 1.75rem; position: relative; }
+    .price-card.featured { border-color: #1b6b6c; background: #f0fdfa; }
+    .popular-tag { position: absolute; top: -12px; right: 16px; background: #1b6b6c; color: white; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 99px; }
+    .price-card h3 { margin: 0 0 0.5rem; color: #0d2b2e; font-size: 1.25rem; }
+    .price { font-size: 2.1rem; font-weight: 800; color: #1b6b6c; margin-bottom: 0.75rem; }
+    .price span { font-size: 0.95rem; font-weight: 500; color: #64748b; }
+    .price-card p { margin: 0; font-size: 0.92rem; color: #475569; }
+    .note { font-size: 0.88rem; color: #64748b; }
+
+    .cta-box { margin-top: 2.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; text-align: center; }
+    .cta-box h3 { margin: 0 0 0.5rem; color: #0d2b2e; }
+    .cta-box p { margin: 0 0 1rem; color: #475569; }
+  </style>
+</Layout>

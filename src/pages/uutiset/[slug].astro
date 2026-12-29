@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const res = await fetch('https://helsinginhiihtoseura.fi' + '/wp-json/wp/v2/posts?per_page=30');
+  const posts = await res.json();
+  
+  return posts.map((post) => ({
+    params: { slug: decodeURIComponent(post.slug) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+<Layout title={post.title.rendered}>
+  <div class="page-header">
+    <div class="page-header-inner">
+      <p style="font-size: 0.85rem; text-transform: uppercase; font-weight: bold; margin-bottom: 0.5rem;">
+        {new Date(post.date).toLocaleDateString('fi-FI')}
+      </p>
+      <h1 set:html={post.title.rendered} />
+    </div>
+  </div>
+  
+  <div class="content-box">
+    <div class="article-body" set:html={post.content.rendered} />
+    <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1.5rem;">
+      <a href="/tiedotteet" style="color: #1b6b6c; font-weight: bold; text-decoration: none;">&larr; Kaikki tiedotteet</a>
+      <a href="/" style="color: #64748b; font-weight: bold; text-decoration: none;">Etusivulle</a>
+    </div>
+  </div>
+
+  <style>
+    .article-body img { max-width: 100%; height: auto; border-radius: 8px; margin: 1rem 0; }
+    .article-body a { color: #1b6b6c; font-weight: 600; }
+  </style>
+</Layout>
